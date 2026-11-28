@@ -23,7 +23,7 @@ This project demonstrates how frontend hosting, API routing, serverless compute,
 
 ## Screenshots
 
-* `screenshots/01-dynamodb-table.png` — DynamoDB table creation
+* `screenshots/01-dynamodb-table .png` — DynamoDB table creation
 * `screenshots/02-dynamodb-table-details.png` — DynamoDB table configuration
 * `screenshots/03-iam-role-policy.png` — IAM role and policy permissions
 * `screenshots/04-lambda-function-overview.png` — Lambda function overview

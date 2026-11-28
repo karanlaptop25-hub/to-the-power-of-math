@@ -23,15 +23,32 @@ This project demonstrates how frontend hosting, API routing, serverless compute,
 
 ## Screenshots
 
-* `screenshots/01-dynamodb-table .png` — DynamoDB table creation
-* `screenshots/02-dynamodb-table-details.png` — DynamoDB table configuration
-* `screenshots/03-iam-role-policy.png` — IAM role and policy permissions
-* `screenshots/04-lambda-function-overview.png` — Lambda function overview
-* `screenshots/05-lambda-test-result.png` — Lambda test execution
-* `screenshots/06-api-gateway-resources.png` — API Gateway method and CORS setup
-* `screenshots/07-amplify-hosting.png` — Amplify app hosting configuration
-* `screenshots/08-dynamodb-output.png` — Stored item in DynamoDB
-* `screenshots/09-amplify-web-app-result.png` — Live web application calculation output
+### 1. DynamoDB Table
+![DynamoDB Table](screenshots/01-dynamodb-table%20.png)
+
+### 2. DynamoDB Table Details
+![DynamoDB Table Details](screenshots/02-dynamodb-table-details.png)
+
+### 3. IAM Role Policy
+![IAM Role Policy](screenshots/03-iam-role-policy.png)
+
+### 4. Lambda Function Overview
+![Lambda Function Overview](screenshots/04-lambda-function-overview.png)
+
+### 5. Lambda Test Result
+![Lambda Test Result](screenshots/05-lambda-test-result.png)
+
+### 6. API Gateway Resources
+![API Gateway Resources](screenshots/06-api-gateway-resources.png)
+
+### 7. Amplify Hosting
+![Amplify Hosting](screenshots/07-amplify-hosting.png)
+
+### 8. DynamoDB Output
+![DynamoDB Output](screenshots/08-dynamodb-output.png)
+
+### 9. Amplify Web App Result
+![Amplify Web App Result](screenshots/09-amplify-web-app-result.png)
 
 ## Key Learnings & Troubleshooting
 

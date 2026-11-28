@@ -1,0 +1,27 @@
+import json
+import math
+
+
+def lambda_handler(event, context):
+    body = event.get("body")
+    if isinstance(body, str):
+        body = json.loads(body) if body else {}
+    elif not isinstance(body, dict):
+        body = event
+
+    base = float(body.get("base", 0))
+    exponent = float(body.get("exponent", 0))
+    result = math.pow(base, exponent)
+
+    return {
+        "statusCode": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
+        },
+        "body": json.dumps({
+            "base": base,
+            "exponent": exponent,
+            "result": result,
+        }),
+    }

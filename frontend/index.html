@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To the Power of Math</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1f4e78;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 28px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 360px;
+      box-sizing: border-box;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 11px;
+      background: #f39c12;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 16px;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>To the Power of Math!</h1>
+    <label for="base">Base</label>
+    <input id="base" type="number" step="any" placeholder="Enter base" />
+
+    <label for="exponent">Exponent</label>
+    <input id="exponent" type="number" step="any" placeholder="Enter exponent" />
+
+    <button id="calcBtn" type="button">Calculate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const API_URL = "YOUR_API_GATEWAY_INVOKE_URL";
+
+    document.getElementById("calcBtn").addEventListener("click", async () => {
+      const base = document.getElementById("base").value;
+      const exponent = document.getElementById("exponent").value;
+      const resultEl = document.getElementById("result");
+
+      if (base === "" || exponent === "") {
+        resultEl.textContent = "Please enter both Base and Exponent.";
+        return;
+      }
+
+      resultEl.textContent = "Calculating...";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            base: Number(base),
+            exponent: Number(exponent)
+          })
+        });
+        const data = await response.json();
+        resultEl.textContent = `Your result is ${data.result}`;
+      } catch (err) {
+        resultEl.textContent = "Error connecting to API.";
+      }
+    });
+  </script>
+</body>
+</html>
